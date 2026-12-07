@@ -52,6 +52,16 @@ npx wrangler pages dev
 # → http://localhost:8788  and  http://localhost:8788/admin
 ```
 
+## Security built in
+
+- **Admin login:** the password is checked once at `/api/auth/login` and exchanged for a signed session token that expires after 8 hours. The password itself is never stored in the browser. Changing `ADMIN_PASSWORD` signs everyone out.
+- **Brute-force lockout:** 5 wrong passwords from the same connection locks admin sign-in for 15 minutes.
+- **Cross-site protection:** forms and admin changes only accept requests from this website.
+- **Spam protection:** hidden honeypot field, timing check and 5 submissions per 10 minutes per visitor.
+- **Browser security headers:** Content-Security-Policy, HSTS, X-Frame-Options, COOP/CORP, Referrer-Policy, Permissions-Policy (see `public/_headers`).
+- **Privacy:** visitor IP addresses are only stored as a salted one-way hash. Optional: set an `IP_SALT` secret and a `SESSION_SECRET` secret for extra strength.
+- `/.well-known/security.txt` tells researchers how to report a problem.
+
 ## Your data
 
 - Download everything any time: Admin → **Export CSV** (opens in Excel / Google Sheets).

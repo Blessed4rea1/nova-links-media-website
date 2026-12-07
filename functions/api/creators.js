@@ -1,5 +1,5 @@
 // POST /api/creators — creator sign-up
-import { json, clean, EMAIL_RE, isUrl, readBody, spamChecks, notify, handleError, HttpError } from "../../lib/utils.js";
+import { json, clean, EMAIL_RE, isUrl, readBody, spamChecks, notify, handleError, HttpError, sameOrigin } from "../../lib/utils.js";
 
 const PLATFORMS = ["Instagram", "TikTok", "YouTube", "Snapchat", "Twitch", "X (Twitter)", "LinkedIn", "Pinterest", "Other"];
 const FOLLOWERS = ["Under 1K", "1K – 10K", "10K – 50K", "50K – 100K", "100K – 500K", "500K – 1M", "1M+"];
@@ -7,6 +7,7 @@ const FOLLOWERS = ["Under 1K", "1K – 10K", "10K – 50K", "50K – 100K", "100
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    if (!sameOrigin(request)) throw new HttpError(403, "Forbidden.");
     const body = await readBody(request);
 
     const d = {
