@@ -146,7 +146,7 @@ p { margin: 0 0 1em; }
   background: var(--gold-grad); box-shadow: 0 0 18px rgba(212, 175, 55, .8);
 }
 .orbit-core {
-  position: absolute; inset: 38%; border-radius: 50%;
+  position: absolute; inset: 30%; border-radius: 50%;
   display: grid; place-items: center;
   background: radial-gradient(circle at 35% 30%, var(--navy-600), var(--navy-900));
   border: 1px solid rgba(212, 175, 55, .45);
@@ -434,3 +434,10 @@ html { scroll-padding-top: 80px; }
 [hidden] { display: none !important; }
 .field.chips { flex-direction: row; flex-wrap: wrap; }
 .field.chips legend { width: 100%; float: left; }
+
+/* ---------- Logo ---------- */
+.brand .brand-logo, .brand-logo { height: 58px; width: auto; display: block; transition: height .3s ease; }
+.nav.scrolled .brand .brand-logo { height: 48px; }
+.footer .brand .brand-logo { height: 64px; }
+.orbit-core img { width: 82%; }
+@media (max-width: 600px) { .brand .brand-logo { height: 46px; } .nav.scrolled .brand .brand-logo { height: 40px; } }
