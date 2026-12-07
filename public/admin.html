@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Nova Links Media</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body::before { display: none; }
+    .admin-top { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 2rem; background: radial-gradient(700px 400px at 50% 0%, rgba(212,175,55,.12), transparent 70%), var(--navy-950); }
+    .login .form-shell { width: min(420px, 100%); padding: 2.4rem; }
+    .login img { width: 64px; margin: 0 auto 1rem; }
+    .login h1 { text-align: center; font-size: 1.7rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.8rem 0; }
+    .stat { padding: 1.2rem 1.4rem; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    .stat small { color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+    .stat strong { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--white); }
+    .toolbar { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .toolbar .field { flex: 1 1 220px; }
+    .toolbar .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .toolbar .tab { padding: .7rem 1.3rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
+    th { color: var(--gold-400); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; background: var(--navy-950); position: sticky; top: 0; }
+    tbody tr { cursor: pointer; transition: background .15s; }
+    tbody tr:hover { background: rgba(212,175,55,.06); }
+    .pill { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid var(--line); color: var(--gold-300); }
+    .pill.new { background: var(--gold-grad); color: var(--navy-950); border: 0; }
+    .empty { text-align: center; padding: 3rem; color: var(--muted); }
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 70; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--navy-900); border-left: 1px solid var(--line); z-index: 80; transform: translateX(100%); transition: transform .3s ease; overflow-y: auto; padding: 2rem; }
+    .drawer.open { transform: none; } .drawer-bg.open { opacity: 1; pointer-events: auto; }
+    .kv { display: grid; grid-template-columns: 140px 1fr; gap: .55rem 1rem; margin: 1.4rem 0; font-size: .92rem; }
+    .kv dt { color: var(--muted); } .kv dd { margin: 0; color: var(--white); word-break: break-word; white-space: pre-wrap; }
+    .drawer .row { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .btn-danger { border-color: rgba(255,120,120,.5); color: #ffb3b3; background: transparent; }
+    .btn-danger:hover { background: rgba(255,90,90,.12); color: #fff; }
+    @media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login" id="login">
+  <form class="form-shell" id="loginForm">
+    <img src="/assets/logo.svg" alt="">
+    <h1>Nova Links Admin</h1>
+    <p class="form-intro" style="text-align:center">Sign in to view sign-ups and enquiries.</p>
+    <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-gold" style="width:100%;margin-top:1.2rem" type="submit">Sign in</button>
+    <div class="form-status" id="loginStatus"></div>
+  </form>
+</div>
+
+<!-- Dashboard -->
+<div id="app" hidden>
+  <div class="container">
+    <div class="admin-top">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="36" height="36"><span class="brand-name">Nova Links<span>ADMIN</span></span></a>
+      <button class="btn btn-ghost btn-sm" id="logout">Sign out</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small>Total</small><strong id="sTotal">–</strong></div>
+      <div class="stat"><small>Last 7 days</small><strong id="sWeek">–</strong></div>
+      <div class="stat"><small>New / unread</small><strong id="sNew">–</strong></div>
+      <div class="stat"><small>Active</small><strong id="sActive">–</strong></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-type="creators" aria-selected="true">Creators</button>
+        <button class="tab" data-type="brands" aria-selected="false">Brands</button>
+      </div>
+      <div class="field"><input id="search" type="search" placeholder="Search name, email, handle…"></div>
+      <div class="field" style="flex:0 1 180px"><select id="statusFilter">
+        <option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option>
+        <option value="in_progress">In progress</option><option value="active">Active</option><option value="archived">Archived</option>
+      </select></div>
+      <button class="btn btn-gold btn-sm" id="exportCsv">Export CSV</button>
+    </div>
+
+    <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <p class="form-note" style="margin:1rem 0 3rem">Click a row to view full details, update status or add notes.</p>
+  </div>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 id="dTitle" style="margin:0;font-size:1.6rem"></h2>
+    <button class="btn btn-ghost btn-sm" id="dClose">Close</button>
+  </div>
+  <dl class="kv" id="dBody"></dl>
+  <div class="field"><label for="dStatus">Status</label><select id="dStatus">
+    <option value="new">New</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option>
+    <option value="active">Active</option><option value="archived">Archived</option></select></div>
+  <div class="field" style="margin-top:1rem"><label for="dNotes">Internal notes</label><textarea id="dNotes" placeholder="Call notes, rates, next steps…"></textarea></div>
+  <div class="row">
+    <button class="btn btn-gold btn-sm" id="dSave">Save changes</button>
+    <button class="btn btn-danger btn-sm" id="dDelete">Delete record</button>
+  </div>
+  <div class="form-status" id="dStatusMsg"></div>
+</aside>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  let token = sessionStorage.getItem("nova_admin") || "";
+  let type = "creators";
+  let rows = [];
+  let current = null;
+
+  const VIEWS = {
+    creators: {
+      cols: [["created_at", "Joined"], ["status", "Status"], ["full_name", "Name"], ["email", "Email"], ["primary_platform", "Platform"], ["handle", "Handle"], ["followers_range", "Followers"], ["country", "Country"]],
+      title: (r) => r.full_name,
+      detail: [["full_name","Name"],["email","Email"],["phone","Phone"],["country","Country"],["primary_platform","Platform"],["handle","Handle"],["profile_url","Profile"],["followers_range","Followers"],["niche","Niche"],["other_platforms","Other platforms"],["message","Message"],["marketing_opt_in","Marketing opt-in"],["created_at","Joined"],["updated_at","Last updated"]],
+    },
+    brands: {
+      cols: [["created_at", "Received"], ["status", "Status"], ["company_name", "Company"], ["contact_name", "Contact"], ["email", "Email"], ["budget_range", "Budget"], ["goal", "Goal"], ["timeline", "Timeline"]],
+      title: (r) => r.company_name,
+      detail: [["company_name","Company"],["contact_name","Contact"],["email","Email"],["phone","Phone"],["website","Website"],["industry","Industry"],["budget_range","Budget"],["goal","Goal"],["timeline","Timeline"],["message","Message"],["marketing_opt_in","Marketing opt-in"],["created_at","Received"],["updated_at","Last updated"]],
+    },
+  };
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, { ...opts, headers: { Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+    if (res.status === 401) { logout(); throw new Error("Session expired. Please sign in again."); }
+    if (path.includes("format=csv")) { if (!res.ok) throw new Error("Export failed."); return res; }
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) throw new Error(json.error || "Request failed.");
+    return json;
+  }
+
+  const fmtDate = (s) => s ? new Date(s.replace(" ", "T") + "Z").toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+
+  function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  function render() {
+    const v = VIEWS[type];
+    const thead = $("thead"), tbody = $("tbody");
+    thead.replaceChildren(); tbody.replaceChildren();
+    const tr = el("tr"); v.cols.forEach(([, label]) => tr.append(el("th", label))); thead.append(tr);
+    if (!rows.length) { const r = el("tr"); const td = el("td", "No records yet.", "empty"); td.colSpan = v.cols.length; r.append(td); tbody.append(r); return; }
+    rows.forEach((row) => {
+      const r = el("tr");
+      v.cols.forEach(([key]) => {
+        const td = el("td");
+        if (key === "status") td.append(el("span", row.status.replace("_", " "), "pill " + row.status));
+        else td.textContent = key === "created_at" ? fmtDate(row[key]) : (row[key] ?? "");
+        r.append(td);
+      });
+      r.addEventListener("click", () => openDrawer(row));
+      tbody.append(r);
+    });
+  }
+
+  async function load() {
+    const params = new URLSearchParams({ q: $("search").value.trim(), status: $("statusFilter").value });
+    try {
+      const data = await api(`/api/admin/${type}?${params}`);
+      rows = data.rows;
+      $("sTotal").textContent = data.stats.total;
+      $("sWeek").textContent = data.stats.last7days;
+      $("sNew").textContent = data.stats.byStatus.new || 0;
+      $("sActive").textContent = data.stats.byStatus.active || 0;
+      render();
+    } catch (e) { alertMsg(e.message); }
+  }
+
+  function alertMsg(msg) { console.warn(msg); const s = $("loginStatus"); s.textContent = msg; s.className = "form-status show bad"; }
+
+  function openDrawer(row) {
+    current = row;
+    const v = VIEWS[type];
+    $("dTitle").textContent = v.title(row);
+    const dl = $("dBody"); dl.replaceChildren();
+    v.detail.forEach(([k, label]) => {
+      let val = row[k];
+      if (val === "" || val == null) return;
+      if (k === "marketing_opt_in") val = val ? "Yes" : "No";
+      if (k.endsWith("_at")) val = fmtDate(val);
+      dl.append(el("dt", label));
+      const dd = el("dd");
+      if (k === "email") { const a = el("a", val); a.href = "mailto:" + val; dd.append(a); }
+      else if ((k === "profile_url" || k === "website") && /^https?:\/\//.test(val)) { const a = el("a", val); a.href = val; a.target = "_blank"; a.rel = "noopener noreferrer"; dd.append(a); }
+      else dd.textContent = val;
+      dl.append(dd);
+    });
+    $("dStatus").value = row.status;
+    $("dNotes").value = row.notes || "";
+    $("dStatusMsg").className = "form-status";
+    $("drawer").classList.add("open"); $("drawerBg").classList.add("open");
+    $("drawer").setAttribute("aria-hidden", "false");
+  }
+  function closeDrawer() { $("drawer").classList.remove("open"); $("drawerBg").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); }
+
+  $("dClose").onclick = closeDrawer; $("drawerBg").onclick = closeDrawer;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+  $("dSave").onclick = async () => {
+    const msg = $("dStatusMsg");
+    try {
+      await api(`/api/admin/${type}?id=${current.id}`, { method: "PATCH", body: JSON.stringify({ status: $("dStatus").value, notes: $("dNotes").value }) });
+      msg.textContent = "Saved."; msg.className = "form-status show ok"; load();
+    } catch (e) { msg.textContent = e.message; msg.className = "form-status show bad"; }
+  };
+  $("dDelete").onclick = async () => {
+    const msg = $("dStatusMsg");
+    const name = VIEWS[type].title(current);
+    const typed = window.prompt(`This permanently deletes ${name}. Type DELETE to confirm.`);
+    if (typed !== "DELETE") return;
+    try { await api(`/api/admin/${type}?id=${current.id}`, { method: "DELETE" }); closeDrawer(); load(); }
+    catch (e) { msg.textContent = e.message; msg.className = "form-status show bad"; }
+  };
+
+  $("exportCsv").onclick = async () => {
+    try {
+      const params = new URLSearchParams({ q: $("search").value.trim(), status: $("statusFilter").value, format: "csv" });
+      const res = await api(`/api/admin/${type}?${params}`);
+      const blob = await res.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `nova-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click(); URL.revokeObjectURL(a.href);
+    } catch (e) { window.alert(e.message); }
+  };
+
+  document.querySelectorAll(".toolbar .tab").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".toolbar .tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+    type = t.dataset.type;
+    $("search").placeholder = type === "creators" ? "Search name, email, handle…" : "Search company, contact, email…";
+    load();
+  }));
+  let timer; $("search").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+  $("statusFilter").addEventListener("change", load);
+
+  function showApp() { $("login").hidden = true; $("app").hidden = false; load(); }
+  function logout() { token = ""; sessionStorage.removeItem("nova_admin"); $("app").hidden = true; $("login").hidden = false; }
+  $("logout").onclick = logout;
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    token = $("pw").value;
+    const s = $("loginStatus"); s.className = "form-status";
+    try {
+      await api("/api/admin/creators?status=__check");
+      sessionStorage.setItem("nova_admin", token); $("pw").value = ""; showApp();
+    } catch (err) { s.textContent = err.message === "Session expired. Please sign in again." ? "Incorrect password." : err.message; s.className = "form-status show bad"; $("login").hidden = false; }
+  });
+
+  if (token) showApp();
+})();
+</script>
+</body>
+</html>

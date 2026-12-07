@@ -1,912 +1,375 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B1D3A">
-  <meta name="description" content="Nova Links Media connects ambitious brands with influential creators through thoughtful partnerships, strategic campaigns and creative collaboration.">
-  <meta property="og:title" content="Nova Links Media — Influence, Connected.">
-  <meta property="og:description" content="A modern creator partnerships and influencer marketing agency.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0B1A33">
   <title>Nova Links Media — Influence, Connected.</title>
-
+  <meta name="description" content="Nova Links Media connects ambitious brands with influential creators through thoughtful partnerships, strategic campaigns and creative collaboration.">
+  <link rel="canonical" href="https://novalinksmedia.com/">
+  <meta property="og:title" content="Nova Links Media — Influence, Connected.">
+  <meta property="og:description" content="A UK creator partnerships and influencer marketing agency. Brands and creators: join us.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://novalinksmedia.com/">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-
-  <style>
-   :root {
-  --ink: #0B1D3A;
-  --ink-soft: #142B4D;
-  --cream: #FFFFFF;
-  --paper: #F4F6FA;
-  --gold: #D8B15A;
-  --gold-light: #E8CA83;
-  --muted: #78869B;
-  --line: rgba(216,177,90,.22);
-  --dark-line: rgba(11,29,58,.14);
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", sans-serif;
-  --display: "Manrope", sans-serif;
-}
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
-    body {
-      background: var(--ink);
-      color: var(--cream);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
-    ::selection { background: var(--gold); color: var(--ink); }
-
-    .container { width: min(1200px, calc(100% - 64px)); margin: auto; }
-    .eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      color: var(--gold); font-size: 10px; font-weight: 700;
-      letter-spacing: 2.4px; text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); }
-    .serif { font-family: var(--serif); font-weight: 500; }
-    .muted { color: var(--muted); }
-    .gold { color: var(--gold); }
-
-    /* Navigation */
-    .nav {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-      height: 86px; display: flex; align-items: center;
-      border-bottom: 1px solid transparent;
-      transition: background .3s, border-color .3s;
-    }
-    .nav.scrolled {
-      background: rgba(11,29,58,.94);
-      backdrop-filter: blur(18px);
-      border-color: var(--line);
-    }
-    .nav-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      width: min(1320px, calc(100% - 64px)); margin: auto;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-symbol {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      border: 1px solid var(--gold); color: var(--gold);
-      font: 600 18px var(--serif); transform: rotate(45deg);
-    }
-    .brand-symbol span { transform: rotate(-45deg); }
-    .brand-name { font: 700 14px var(--display); letter-spacing: 2px; }
-    .brand-name small {
-      display: block; font: 500 8px var(--sans);
-      letter-spacing: 3px; color: var(--gold); margin-top: 4px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 34px; }
-    .nav-links a {
-      font-size: 11px; color: #c2c0b8; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-cta {
-      border: 1px solid rgba(200,174,123,.6); padding: 13px 20px;
-      color: var(--gold) !important; letter-spacing: .5px;
-      transition: background .25s, color .25s;
-    }
-    .nav-cta:hover { background: var(--gold); color: var(--ink) !important; }
-    .menu-toggle {
-      display: none; border: 0; background: none; color: var(--cream);
-      font-size: 25px; padding: 8px;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 790px; height: 100svh; max-height: 1000px;
-      display: flex; align-items: center; position: relative; overflow: hidden;
-      background:
-        radial-gradient(ellipse at 82% 43%, rgba(128,111,77,.18), transparent 35%),
-        linear-gradient(110deg, #0B1D3A 45%, #191a15 100%);
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: linear-gradient(to right, transparent, black);
-      pointer-events: none;
-    }
-    .hero-glow {
-      position: absolute; width: 520px; height: 520px; border-radius: 50%;
-      right: 7%; top: 20%;
-      border: 1px solid rgba(200,174,123,.12);
-      box-shadow: 0 0 100px rgba(200,174,123,.04), inset 0 0 100px rgba(200,174,123,.04);
-    }
-    .hero-glow::before, .hero-glow::after {
-      content: ""; position: absolute; border: 1px solid rgba(200,174,123,.10);
-      border-radius: 50%; inset: 50px;
-    }
-    .hero-glow::after { inset: 110px; }
-    .hero-orbit {
-      position: absolute; width: 12px; height: 12px; background: var(--gold);
-      border-radius: 50%; right: 19%; top: 28%;
-      box-shadow: 0 0 30px rgba(200,174,123,.9);
-    }
-    .hero-content { position: relative; z-index: 2; padding-top: 65px; }
-    .hero .eyebrow { margin-bottom: 30px; }
-    .hero h1 {
-      font: 500 clamp(62px, 8.5vw, 116px)/.99 var(--display);
-      letter-spacing: -7px; max-width: 900px;
-    }
-    .hero h1 em {
-      font-family: var(--serif); font-weight: 500;
-      color: var(--gold-light); letter-spacing: -5px;
-    }
-    .hero-bottom {
-      display: flex; justify-content: space-between; align-items: end;
-      max-width: 850px; margin-top: 46px; gap: 35px;
-    }
-    .hero-description {
-      color: #aaa99f; font-size: 14px; line-height: 1.9; max-width: 390px;
-    }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 20px; padding: 18px 24px; font-size: 11px;
-      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-      transition: .3s;
-    }
-    .button-primary { background: var(--gold); color: var(--ink); }
-    .button-primary:hover { background: var(--gold-light); transform: translateY(-3px); }
-    .button-outline { border: 1px solid var(--dark-line); color: var(--ink); }
-    .button-outline:hover { background: var(--ink); color: var(--cream); }
-    .button .arrow { font-size: 18px; transition: transform .3s; }
-    .button:hover .arrow { transform: translate(4px,-2px); }
-    .hero-index {
-      position: absolute; right: 32px; bottom: 45px;
-      writing-mode: vertical-rl; color: #6f6d63;
-      font-size: 9px; letter-spacing: 3px;
-    }
-    .scroll-note {
-      position: absolute; left: 32px; bottom: 45px;
-      color: #858379; font-size: 9px; letter-spacing: 2px;
-      text-transform: uppercase; display: flex; align-items: center; gap: 15px;
-    }
-    .scroll-note::after { content: ""; width: 40px; height: 1px; background: var(--gold); }
-
-    /* Intro strip */
-    .intro-strip {
-      background: var(--gold); color: var(--ink);
-      padding: 23px 0; overflow: hidden;
-    }
-    .marquee {
-      display: flex; width: max-content; gap: 45px;
-      animation: marquee 32s linear infinite;
-    }
-    .marquee span {
-      font: 600 11px var(--display); letter-spacing: 3px;
-      text-transform: uppercase; white-space: nowrap;
-    }
-    .marquee i { font-style: normal; opacity: .5; font-size: 15px; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    /* About */
-    .section { padding: 125px 0; }
-    .about { background: var(--cream); color: var(--ink); }
-    .about-grid {
-      display: grid; grid-template-columns: .85fr 1.15fr;
-      gap: 100px; align-items: start;
-    }
-    .about-side { padding-top: 12px; }
-    .about-side .eyebrow { color: #817456; }
-    .about-side .eyebrow::before { background: #817456; }
-    .about-mark {
-      margin-top: 75px; width: 190px; height: 190px;
-      border: 1px solid rgba(11,29,58,.18); border-radius: 50%;
-      display: grid; place-items: center; position: relative;
-    }
-    .about-mark::before {
-      content: ""; position: absolute; inset: 13px;
-      border: 1px solid rgba(11,29,58,.13); border-radius: 50%;
-    }
-    .about-mark span { font: 500 76px var(--serif); }
-    .about-mark small {
-      position: absolute; bottom: 43px; font-size: 8px;
-      letter-spacing: 3px; text-transform: uppercase;
-    }
-    .about-main h2 {
-      font: 500 clamp(39px,5vw,65px)/1.14 var(--display);
-      letter-spacing: -3px; margin-bottom: 32px;
-    }
-    .about-main h2 em { font-family: var(--serif); color: #9c8050; }
-    .about-main p {
-      max-width: 590px; font-size: 14px; color: #66655d;
-      line-height: 2; margin-bottom: 22px;
-    }
-    .text-link {
-      display: inline-flex; align-items: center; gap: 15px;
-      border-bottom: 1px solid #a68d61; padding-bottom: 9px;
-      margin-top: 18px; font-size: 10px; font-weight: 700;
-      letter-spacing: 1.4px; text-transform: uppercase;
-    }
-
-    /* Services */
-    .services { background: #181914; }
-    .section-head {
-      display: flex; justify-content: space-between;
-      align-items: end; gap: 40px; margin-bottom: 65px;
-    }
-    .section-head h2 {
-      font: 500 clamp(42px,6vw,72px)/1.08 var(--display);
-      letter-spacing: -4px; margin-top: 24px;
-    }
-    .section-head h2 em { color: var(--gold); font-family: var(--serif); }
-    .section-head > p {
-      max-width: 320px; color: #98968b;
-      font-size: 13px; line-height: 1.9; padding-bottom: 8px;
-    }
-    .service-grid {
-      display: grid; grid-template-columns: repeat(2,1fr);
-      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-    }
-    .service-card {
-      min-height: 270px; padding: 36px 38px;
-      border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      position: relative; transition: background .35s;
-    }
-    .service-card:hover { background: #20211b; }
-    .service-number { font: 500 12px var(--serif); color: var(--gold); }
-    .service-card h3 {
-      font: 500 27px var(--display); margin: 32px 0 14px;
-      letter-spacing: -.8px;
-    }
-    .service-card p {
-      max-width: 410px; color: #96948a;
-      font-size: 12px; line-height: 1.9;
-    }
-    .service-arrow {
-      position: absolute; right: 36px; top: 35px;
-      color: var(--gold); font-size: 20px;
-    }
-
-    /* Philosophy */
-    .philosophy {
-      background: var(--paper); color: var(--ink);
-      position: relative; overflow: hidden;
-    }
-    .philosophy::after {
-      content: "N"; position: absolute; right: -25px; bottom: -180px;
-      font: 500 570px var(--serif); color: rgba(11,29,58,.035);
-      pointer-events: none;
-    }
-    .philosophy-content { max-width: 850px; position: relative; z-index: 1; }
-    .philosophy h2 {
-      font: 500 clamp(45px,7vw,87px)/1.12 var(--display);
-      letter-spacing: -5px; margin: 30px 0;
-    }
-    .philosophy h2 em { font-family: var(--serif); color: #96794b; }
-    .philosophy p {
-      max-width: 540px; color: #68675f;
-      line-height: 2; font-size: 14px;
-    }
-
-    /* Process */
-    .process { background: var(--ink); }
-    .process-grid {
-      display: grid; grid-template-columns: repeat(4,1fr);
-      margin-top: 60px; border-top: 1px solid var(--line);
-    }
-    .process-step {
-      padding: 30px 25px 20px 0;
-      border-right: 1px solid var(--line); margin-right: 25px;
-    }
-    .process-step:last-child { border-right: 0; margin-right: 0; }
-    .process-step .num { color: var(--gold); font: 500 13px var(--serif); }
-    .process-step h3 { margin: 28px 0 14px; font: 500 19px var(--display); }
-    .process-step p { color: #96948a; font-size: 12px; line-height: 1.9; }
-
-    /* Audience */
-    .audience { background: var(--cream); color: var(--ink); }
-    .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-    .audience-card {
-      min-height: 380px; padding: 48px; display: flex;
-      flex-direction: column; justify-content: space-between;
-      background: #e8e3d8; position: relative; overflow: hidden;
-    }
-    .audience-card.dark { background: var(--ink); color: var(--cream); }
-    .audience-card::after {
-      content: ""; position: absolute; right: -60px; bottom: -130px;
-      width: 280px; height: 280px; border: 1px solid rgba(150,121,75,.25);
-      border-radius: 50%; box-shadow: 0 0 0 30px rgba(150,121,75,.04),
-      0 0 0 60px rgba(150,121,75,.03);
-    }
-    .audience-card h3 {
-      font: 500 clamp(31px,4vw,47px)/1.12 var(--display);
-      letter-spacing: -2px; max-width: 380px; margin-top: 35px;
-    }
-    .audience-card p {
-      max-width: 360px; color: #77746a;
-      font-size: 13px; line-height: 1.9; margin-top: 18px;
-    }
-    .audience-card.dark p { color: #a5a297; }
-    .audience-card .text-link { width: fit-content; position: relative; z-index: 2; }
-    .audience-card.dark .text-link { border-color: var(--gold); color: var(--gold); }
-
-    /* Contact */
-    .contact { background: #181914; }
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
-    }
-    .contact h2 {
-      font: 500 clamp(48px,6vw,76px)/1.06 var(--display);
-      letter-spacing: -4px; margin: 27px 0;
-    }
-    .contact h2 em { font-family: var(--serif); color: var(--gold); }
-    .contact-copy p {
-      color: #9c9a90; font-size: 13px; line-height: 2;
-      max-width: 410px;
-    }
-    .contact-meta { margin-top: 60px; }
-    .contact-meta small {
-      display: block; color: var(--gold); font-size: 9px;
-      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
-    }
-    .contact-meta a { font: 500 17px var(--display); }
-    .contact-form { display: flex; flex-direction: column; gap: 24px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .field label {
-      display: block; color: #aaa89e; font-size: 10px;
-      letter-spacing: 1px; margin-bottom: 11px;
-    }
-    .field input, .field textarea, .field select {
-      width: 100%; padding: 13px 0; color: var(--cream);
-      background: transparent; border: 0;
-      border-bottom: 1px solid rgba(255,255,255,.15),.25);
-      outline: none; border-radius: 0; font-size: 13px;
-    }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--gold);
-    }
-    .field select option { background: var(--ink); }
-    .field textarea { resize: vertical; min-height: 95px; }
-    .form-note { color: #858379; font-size: 10px; line-height: 1.7; }
-    .form-message { color: var(--gold); font-size: 12px; line-height: 1.6; }
-
-    /* Footer */
-    footer { background: #0c0d0a; padding: 60px 0 25px; }
-    .footer-top {
-      display: flex; justify-content: space-between;
-      align-items: start; gap: 50px; padding-bottom: 50px;
-      border-bottom: 1px solid var(--line);
-    }
-    .footer-tagline {
-      font: 500 24px/1.5 var(--serif);
-      color: #c6c2b5; max-width: 280px; margin-top: 24px;
-    }
-    .footer-links { display: flex; gap: 65px; }
-    .footer-column small {
-      display: block; color: var(--gold); font-size: 9px;
-      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
-    }
-    .footer-column a {
-      display: block; color: #aaa89d; font-size: 11px;
-      margin: 12px 0; transition: color .2s;
-    }
-    .footer-column a:hover { color: var(--gold); }
-    .footer-bottom {
-      display: flex; justify-content: space-between;
-      gap: 20px; padding-top: 24px; color: #77756b;
-      font-size: 10px; flex-wrap: wrap;
-    }
-    .footer-bottom span { line-height: 1.7; }
-
-    /* Motion */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .delay-1 { transition-delay: .12s; }
-    .delay-2 { transition-delay: .24s; }
-    .delay-3 { transition-delay: .36s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .nav-links { gap: 18px; }
-      .about-grid, .contact-grid { gap: 55px; }
-      .process-grid { grid-template-columns: repeat(2,1fr); row-gap: 30px; }
-      .process-step:nth-child(2) { border-right: 0; }
-      .hero-glow { right: -15%; opacity: .6; }
-    }
-    @media (max-width: 700px) {
-      .container { width: calc(100% - 40px); }
-      .nav { height: 72px; }
-      .nav-inner { width: calc(100% - 40px); }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 72px; left: 0;
-        width: 100%; padding: 25px 25px 30px;
-        background: #141510; border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: stretch; gap: 0;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 16px 0; border-bottom: 1px solid var(--line); }
-      .nav-links .nav-cta { text-align: center; margin-top: 15px; }
-      .hero { min-height: 730px; max-height: 850px; }
-      .hero-content { padding-top: 50px; }
-      .hero h1 { font-size: clamp(55px,13vw,82px); letter-spacing: -4px; }
-      .hero h1 em { letter-spacing: -3px; }
-      .hero-bottom { align-items: start; flex-direction: column; margin-top: 30px; gap: 25px; }
-      .hero-glow { width: 350px; height: 350px; top: 22%; right: -180px; }
-      .hero-index { display: none; }
-      .scroll-note { left: 20px; bottom: 24px; }
-      .section { padding: 85px 0; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 45px; }
-      .about-mark { width: 125px; height: 125px; margin-top: 35px; }
-      .about-mark span { font-size: 50px; }
-      .about-mark small { bottom: 27px; font-size: 6px; }
-      .section-head { flex-direction: column; align-items: start; margin-bottom: 40px; }
-      .section-head h2 { letter-spacing: -2px; }
-      .service-grid { grid-template-columns: 1fr; }
-      .service-card { min-height: 235px; padding: 28px 25px; }
-      .service-card h3 { font-size: 23px; }
-      .philosophy h2 { letter-spacing: -2px; }
-      .process-grid { grid-template-columns: 1fr 1fr; }
-      .process-step { margin-right: 15px; padding-right: 12px; }
-      .process-step:nth-child(2) { border-right: 0; }
-      .process-step h3 { font-size: 17px; }
-      .audience-grid { grid-template-columns: 1fr; }
-      .audience-card { min-height: 340px; padding: 32px; }
-      .contact-grid { gap: 45px; }
-      .footer-top { flex-direction: column; }
-      .footer-links { width: 100%; gap: 35px; flex-wrap: wrap; }
-      .footer-bottom { flex-direction: column; }
-    }
-    @media (max-width: 390px) {
-      .brand-name { font-size: 12px; }
-      .form-row { grid-template-columns: 1fr; }
-      .process-grid { grid-template-columns: 1fr; }
-      .process-step { border-right: 0; }
-    }
-  </style>
-</head>
-
-<body>
-  <header class="nav" id="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#home" aria-label="Nova Links Media home">
-        <div class="brand-symbol"><span>N</span></div>
-        <div class="brand-name">NOVA LINKS<small>MEDIA</small></div>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">Our Approach</a>
-        <a href="#services">Services</a>
-        <a href="#brands">For Brands</a>
-        <a href="#creators">For Creators</a>
-        <a class="nav-cta" href="#contact">Let's Connect ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
-      <div class="hero-orbit"></div>
-
-      <div class="container hero-content">
-        <div class="eyebrow reveal">A new perspective on influence</div>
-
-        <h1 class="reveal delay-1">
-          Influence,<br>
-          <em>connected.</em>
-        </h1>
-
-        <div class="hero-bottom reveal delay-2">
-          <p class="hero-description">
-            We bring ambitious brands and influential creators together
-            through meaningful partnerships, considered strategy and
-            creative collaboration.
-          </p>
-          <a class="button button-primary" href="#about">
-            Discover our approach <span class="arrow">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="scroll-note">Scroll to explore</div>
-      <div class="hero-index">NOVA LINKS MEDIA · EST. 2026</div>
-    </section>
-
-    <div class="intro-strip" aria-label="Our focus">
-      <div class="marquee">
-        <span>Creator partnerships</span><i>✳</i>
-        <span>Brand collaborations</span><i>✳</i>
-        <span>Influencer strategy</span><i>✳</i>
-        <span>Meaningful connections</span><i>✳</i>
-        <span>Creator partnerships</span><i>✳</i>
-        <span>Brand collaborations</span><i>✳</i>
-        <span>Influencer strategy</span><i>✳</i>
-        <span>Meaningful connections</span><i>✳</i>
-      </div>
-    </div>
-
-    <section class="section about" id="about">
-      <div class="container about-grid">
-        <div class="about-side reveal">
-          <div class="eyebrow">Who we are</div>
-          <div class="about-mark">
-            <span>N.</span>
-            <small>Connections matter</small>
-          </div>
-        </div>
-
-        <div class="about-main reveal delay-1">
-          <h2>Where the right people meet <em>the right opportunities.</em></h2>
-          <p>
-            Nova Links Media is a creator partnerships and influencer
-            marketing agency built around the power of genuine connection.
-          </p>
-          <p>
-            We work across the relationship between brands and creators,
-            helping bring the right people, ideas and opportunities together.
-            Our approach puts relevance, communication and thoughtful
-            collaboration at the centre of every partnership.
-          </p>
-          <p>
-            Because influence is more than visibility. It's about the
-            connections that make people pay attention.
-          </p>
-          <a href="#services" class="text-link">Explore what we do <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal">
-            <div class="eyebrow">What we do</div>
-            <h2>Strategy meets<br><em>connection.</em></h2>
-          </div>
-          <p class="reveal delay-1">
-            From finding the right creative voices to coordinating
-            meaningful brand partnerships, we bring structure and
-            intention to influencer marketing.
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <span class="service-number">01 / DISCOVERY</span>
-            <span class="service-arrow">↗</span>
-            <h3>Creator Discovery & Sourcing</h3>
-            <p>
-              Identifying creators whose audience, content and values
-              align with a brand's objectives and identity.
-            </p>
-          </article>
-
-          <article class="service-card reveal delay-1">
-            <span class="service-number">02 / PARTNERSHIPS</span>
-            <span class="service-arrow">↗</span>
-            <h3>Brand & Creator Partnerships</h3>
-            <p>
-              Building connections between brands and creators,
-              opening the door to relevant and mutually valuable
-              collaborations.
-            </p>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="service-number">03 / STRATEGY</span>
-            <span class="service-arrow">↗</span>
-            <h3>Campaign Strategy</h3>
-            <p>
-              Helping shape campaign direction, objectives,
-              creative alignment and partnership opportunities
-              from the outset.
-            </p>
-          </article>
-
-          <article class="service-card reveal delay-1">
-            <span class="service-number">04 / MANAGEMENT</span>
-            <span class="service-arrow">↗</span>
-            <h3>Campaign Coordination</h3>
-            <p>
-              Supporting communication, collaboration and
-              campaign coordination to keep partnerships
-              organised and moving forward.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section philosophy">
-      <div class="container">
-        <div class="philosophy-content reveal">
-          <div class="eyebrow">Our philosophy</div>
-          <h2>Less noise.<br>More <em>meaning.</em><br>Better connections.</h2>
-          <p>
-            We believe the best partnerships begin with understanding.
-            The right creator can bring a brand closer to its audience.
-            The right brand can create new opportunities for a creator.
-            Our role is to help make those connections happen.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section process">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal">
-            <div class="eyebrow">How we work</div>
-            <h2>A considered<br><em>approach.</em></h2>
-          </div>
-          <p class="reveal delay-1">
-            Every collaboration starts with clarity and develops
-            through communication, alignment and shared objectives.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step reveal">
-            <span class="num">01</span>
-            <h3>Understand</h3>
-            <p>We learn about your brand, audience, objectives and ambitions.</p>
-          </article>
-          <article class="process-step reveal delay-1">
-            <span class="num">02</span>
-            <h3>Identify</h3>
-            <p>We explore relevant creators, opportunities and potential partnerships.</p>
-          </article>
-          <article class="process-step reveal delay-2">
-            <span class="num">03</span>
-            <h3>Connect</h3>
-            <p>We help bring the right people together and align expectations.</p>
-          </article>
-          <article class="process-step reveal delay-3">
-            <span class="num">04</span>
-            <h3>Collaborate</h3>
-            <p>We support coordination and communication throughout the partnership.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section audience" id="brands">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal">
-            <div class="eyebrow">Who we work with</div>
-            <h2>Two sides.<br><em>One connection.</em></h2>
-          </div>
-        </div>
-
-        <div class="audience-grid">
-          <article class="audience-card reveal">
-            <div>
-              <div class="eyebrow">For businesses</div>
-              <h3>Find the voices that move your brand forward.</h3>
-              <p>
-                Looking to connect with creators, explore influencer
-                marketing or develop a brand partnership? Let's start
-                a conversation.
-              </p>
-            </div>
-            <a class="text-link" href="#contact" data-interest="Brand partnership">
-              Partner with us <span>↗</span>
-            </a>
-          </article>
-
-          <article class="audience-card dark reveal delay-1" id="creators">
-            <div>
-              <div class="eyebrow">For creators</div>
-              <h3>Your influence deserves the right opportunities.</h3>
-              <p>
-                We're interested in connecting with creators who want
-                to explore relevant brand collaborations and
-                partnership opportunities.
-              </p>
-            </div>
-            <a class="text-link" href="#contact" data-interest="Creator partnership">
-              Connect with us <span>↗</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy reveal">
-          <div class="eyebrow">Start a conversation</div>
-          <h2>Good things<br>start with <em>hello.</em></h2>
-          <p>
-            Whether you're a brand exploring new partnerships or
-            a creator looking for your next opportunity, we'd
-            like to hear from you.
-          </p>
-
-          <div class="contact-meta">
-            <small>Our website</small>
-            <a href="https://novalinksmedia.com">novalinksmedia.com ↗</a>
-          </div>
-        </div>
-
-        <form class="contact-form reveal delay-1" id="contactForm">
-          <div class="form-row">
-            <div class="field">
-              <label for="name">YOUR NAME *</label>
-              <input id="name" name="name" autocomplete="name" required placeholder="Full name">
-            </div>
-            <div class="field">
-              <label for="email">EMAIL ADDRESS *</label>
-              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="type">I'M GETTING IN TOUCH AS *</label>
-            <select id="type" name="type" required>
-              <option value="" disabled selected>Select an option</option>
-              <option>Brand / Business</option>
-              <option>Content Creator / Influencer</option>
-              <option>Agency / Partner</option>
-              <option>Other enquiry</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="subject">SUBJECT</label>
-            <input id="subject" name="subject" placeholder="What would you like to discuss?">
-          </div>
-
-          <div class="field">
-            <label for="message">YOUR MESSAGE *</label>
-            <textarea id="message" name="message" required placeholder="Tell us a little about your enquiry..."></textarea>
-          </div>
-
-          <button type="submit" class="button button-primary">
-            Prepare enquiry <span class="arrow">↗</span>
-          </button>
-          <p class="form-note">
-            Your email application will open with your enquiry prepared.
-            You can review it before sending.
-          </p>
-          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="brand" href="#home">
-            <div class="brand-symbol"><span>N</span></div>
-            <div class="brand-name">NOVA LINKS<small>MEDIA</small></div>
-          </a>
-          <p class="footer-tagline">Influence is powerful.<br>Connection makes it matter.</p>
-        </div>
-
-        <div class="footer-links">
-          <div class="footer-column">
-            <small>Explore</small>
-            <a href="#about">Our approach</a>
-            <a href="#services">Services</a>
-            <a href="#brands">For brands</a>
-            <a href="#creators">For creators</a>
-          </div>
-          <div class="footer-column">
-            <small>Connect</small>
-            <a href="#contact">Contact us</a>
-            <a href="https://novalinksmedia.com">Website</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> Nova Links Media Ltd. All rights reserved.</span>
-        <span>Independent thinking. Meaningful connections.</span>
-        <span>United Kingdom</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Navigation
-    const navbar = document.getElementById("navbar");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 30);
-    });
-
-    menuToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.textContent = open ? "×" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Reveal animations
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(element => {
-      revealObserver.observe(element);
-    });
-
-    // Contact form: prepares an email for the visitor to review
-    // Replace this address after setting up the company mailbox.
-    const CONTACT_EMAIL = "hello@novalinksmedia.com";
-
-    document.getElementById("contactForm").addEventListener("submit", event => {
-      event.preventDefault();
-
-      const form = event.currentTarget;
-      if (!form.reportValidity()) return;
-
-      const data = new FormData(form);
-      const subject = data.get("subject") || "Website enquiry";
-      const body = [
-        "Name: " + data.get("name"),
-        "Email: " + data.get("email"),
-        "Enquiry type: " + data.get("type"),
-        "",
-        "Message:",
-        data.get("message")
-      ].join("\n");
-
-      const mailto = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-
-      document.getElementById("formMessage").textContent =
-        "Your email draft is being prepared. Please review and send it from your email application.";
-
-      window.location.href = mailto;
-    });
-
-    // Prefill enquiry type from audience cards
-    document.querySelectorAll("[data-interest]").forEach(link => {
-      link.addEventListener("click", () => {
-        const type = link.dataset.interest;
-        const select = document.getElementById("type");
-        select.value = type === "Creator partnership"
-          ? "Content Creator / Influencer"
-          : "Brand / Business";
-      });
-    });
-
-    // Dynamic copyright year
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Nova Links Media LTD",
+    "url": "https://novalinksmedia.com",
+    "email": "partnerships@novalinksmedia.com",
+    "logo": "https://novalinksmedia.com/assets/logo.svg",
+    "areaServed": "GB"
+  }
   </script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a class="brand" href="#home" aria-label="Nova Links Media home">
+      <img src="/assets/logo.svg" alt="" width="40" height="40">
+      <span class="brand-name">Nova Links<span>MEDIA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Our Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#audience">Brands &amp; Creators</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-gold btn-sm" href="#join">Join Nova</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow reveal">A new perspective on influence</div>
+        <h1 class="reveal d1">Influence,<br><em class="gold-text">connected.</em></h1>
+        <p class="lead reveal d2">We bring ambitious brands and influential creators together through meaningful partnerships, considered strategy and creative collaboration.</p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-gold" href="#join" data-tab="creator">I'm a creator →</a>
+          <a class="btn btn-ghost" href="#join" data-tab="brand">I'm a brand</a>
+        </div>
+        <div class="hero-badges reveal d3">
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>UK-based agency</div>
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>All major platforms</div>
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free for creators to join</div>
+        </div>
+      </div>
+      <div class="orbit reveal d2" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="orbit-core"><img src="/assets/logo.svg" alt=""></div>
+        <div class="orbit-tag t1"><b>✦</b> Creator partnerships</div>
+        <div class="orbit-tag t2"><b>✦</b> Brand campaigns</div>
+        <div class="orbit-tag t3"><b>✦</b> Influencer strategy</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Snapchat</span><span>Twitch</span><span>X</span><span>LinkedIn</span><span>Pinterest</span>
+      <span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Snapchat</span><span>Twitch</span><span>X</span><span>LinkedIn</span><span>Pinterest</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <div class="eyebrow">Who we are</div>
+        <div class="about-mark"><span class="gold-text">N.</span><small>Connections matter</small></div>
+      </div>
+      <div class="about-main reveal d1">
+        <h2>Where the right people meet <em class="gold-text">the right opportunities.</em></h2>
+        <p>Nova Links Media is a creator partnerships and influencer marketing agency built around the power of genuine connection.</p>
+        <p>We work across the relationship between brands and creators, helping bring the right people, ideas and opportunities together. Our approach puts relevance, communication and thoughtful collaboration at the centre of every partnership.</p>
+        <p>Because influence is more than visibility. It's about the connections that make people pay attention.</p>
+        <a href="#services" class="text-link">Explore what we do ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" style="background:var(--navy-950)">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">What we do</div>
+        <h2 class="reveal d1">Strategy meets <em class="gold-text">connection.</em></h2>
+        <p class="reveal d2">From finding the right creative voices to coordinating meaningful brand partnerships, we bring structure and intention to influencer marketing.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Creator Discovery</h3>
+          <p>Identifying creators whose audience, content and values align with a brand's objectives and identity.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <h3>Brand &amp; Creator Partnerships</h3>
+          <p>Building connections that open the door to relevant, mutually valuable collaborations.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3>Campaign Strategy</h3>
+          <p>Shaping campaign direction, objectives, creative alignment and partnership opportunities from the outset.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+          <h3>Campaign Coordination</h3>
+          <p>Supporting communication and collaboration to keep partnerships organised and moving forward.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
+          <h3>Content &amp; UGC</h3>
+          <p>Connecting brands with creators for authentic social content, product reviews and user-generated assets.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 15 9l7 .8-5.3 4.7L18.2 22 12 18.3 5.8 22l1.5-7.5L2 9.8 9 9z"/></svg></div>
+          <h3>Creator Representation</h3>
+          <p>Helping creators find brand opportunities that fit their content, audience and long-term goals.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY (white) -->
+  <section class="section light philosophy">
+    <div class="container">
+      <div class="eyebrow reveal">Our philosophy</div>
+      <h2 class="reveal d1">Less noise. More <em>meaning.</em> Better connections.</h2>
+      <p class="reveal d2">We believe the best partnerships begin with understanding. The right creator can bring a brand closer to its audience. The right brand can create new opportunities for a creator. Our role is to help make those connections happen.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow reveal">How we work</div>
+        <h2 class="reveal d1">A considered <em class="gold-text">approach.</em></h2>
+        <p class="reveal d2">Every collaboration starts with clarity and develops through communication, alignment and shared objectives.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><h3>Understand</h3><p>We learn about your brand, audience, objectives and ambitions.</p></div>
+        <div class="step reveal d1"><div class="step-num">02</div><h3>Identify</h3><p>We explore relevant creators, opportunities and potential partnerships.</p></div>
+        <div class="step reveal d2"><div class="step-num">03</div><h3>Connect</h3><p>We help bring the right people together and align expectations.</p></div>
+        <div class="step reveal d3"><div class="step-num">04</div><h3>Collaborate</h3><p>We support coordination and communication throughout the partnership.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="section" id="audience">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow reveal">Who we work with</div>
+        <h2 class="reveal d1">Two sides. <em class="gold-text">One connection.</em></h2>
+      </div>
+      <div class="split">
+        <article class="panel brands reveal">
+          <div class="eyebrow">For businesses</div>
+          <h3>Find the voices that move your brand forward.</h3>
+          <p>Looking to connect with creators, explore influencer marketing or develop a brand partnership? Let's start a conversation.</p>
+          <ul class="checklist">
+            <li>Creators matched to your audience and values</li>
+            <li>Clear briefs, timelines and expectations</li>
+            <li>One point of contact from start to finish</li>
+          </ul>
+          <a class="btn btn-ghost" href="#join" data-tab="brand">Partner with us →</a>
+        </article>
+        <article class="panel creators reveal d1">
+          <div class="eyebrow">For creators</div>
+          <h3>Your influence deserves the right opportunities.</h3>
+          <p>We're connecting with creators who want relevant brand collaborations and partnership opportunities.</p>
+          <ul class="checklist">
+            <li>Free to join our creator network</li>
+            <li>Opportunities that fit your niche and audience</li>
+            <li>Support with briefs, communication and delivery</li>
+          </ul>
+          <a class="btn btn-gold" href="#join" data-tab="creator">Join as a creator →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN / SIGN-UP -->
+  <section class="section join" id="join">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow reveal">Start a conversation</div>
+        <h2 class="reveal d1">Good things start with <em class="gold-text">hello.</em></h2>
+        <p class="reveal d2">Tell us a little about yourself and our team will be in touch.</p>
+      </div>
+
+      <div class="form-shell reveal">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-creator" aria-controls="panel-creator" aria-selected="true">I'm a creator</button>
+          <button class="tab" role="tab" id="tab-brand" aria-controls="panel-brand" aria-selected="false">I'm a brand</button>
+        </div>
+
+        <!-- Creator form -->
+        <div class="tab-panel" id="panel-creator" role="tabpanel" aria-labelledby="tab-creator">
+          <form class="signup-form" data-endpoint="/api/creators" novalidate>
+            <p class="form-intro">Join the Nova Links creator network. It's free, and we'll reach out when there's a partnership that fits you.</p>
+            <div class="fields">
+              <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="full_name" autocomplete="name" required maxlength="120" placeholder="Jane Doe"><span class="err"></span></div>
+              <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"><span class="err"></span></div>
+              <div class="field"><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+44 7…"><span class="err"></span></div>
+              <div class="field"><label for="c-country">Country <span class="req">*</span></label><input id="c-country" name="country" autocomplete="country-name" required maxlength="80" placeholder="United Kingdom"><span class="err"></span></div>
+              <div class="field"><label for="c-platform">Main platform <span class="req">*</span></label>
+                <select id="c-platform" name="primary_platform" required>
+                  <option value="">Select…</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Snapchat</option><option>Twitch</option><option>X (Twitter)</option><option>LinkedIn</option><option>Pinterest</option><option>Other</option>
+                </select><span class="err"></span></div>
+              <div class="field"><label for="c-handle">Handle / username <span class="req">*</span></label><input id="c-handle" name="handle" required maxlength="80" placeholder="@yourhandle"><span class="err"></span></div>
+              <div class="field"><label for="c-url">Profile link</label><input id="c-url" name="profile_url" type="url" maxlength="300" placeholder="https://…"><span class="err"></span></div>
+              <div class="field"><label for="c-followers">Followers (main platform) <span class="req">*</span></label>
+                <select id="c-followers" name="followers_range" required>
+                  <option value="">Select…</option><option>Under 1K</option><option>1K – 10K</option><option>10K – 50K</option><option>50K – 100K</option><option>100K – 500K</option><option>500K – 1M</option><option>1M+</option>
+                </select><span class="err"></span></div>
+              <fieldset class="field full chips">
+                <legend>Your niche(s)</legend>
+                <label class="chip"><input type="checkbox" name="niche" value="Fashion"><span>Fashion</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Beauty"><span>Beauty</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Lifestyle"><span>Lifestyle</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Fitness"><span>Fitness</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Food"><span>Food</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Travel"><span>Travel</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Tech"><span>Tech</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Gaming"><span>Gaming</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Music"><span>Music</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Comedy"><span>Comedy</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Business"><span>Business</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Parenting"><span>Parenting</span></label>
+                <label class="chip"><input type="checkbox" name="niche" value="Other"><span>Other</span></label>
+              </fieldset>
+              <div class="field full"><label for="c-other">Other platforms &amp; handles</label><input id="c-other" name="other_platforms" maxlength="300" placeholder="e.g. YouTube: @name, TikTok: @name"></div>
+              <div class="field full"><label for="c-msg">Anything else we should know?</label><textarea id="c-msg" name="message" maxlength="2000" placeholder="Brands you'd love to work with, past collaborations, your rates…"></textarea></div>
+              <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field full">
+                <label class="check"><input type="checkbox" name="consent" required><span>I agree that Nova Links Media may store my details to contact me about partnership opportunities, as described in the <a href="/privacy.html" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
+                <span class="err"></span>
+                <label class="check"><input type="checkbox" name="marketing_opt_in"><span>Send me occasional news and opportunities from Nova Links Media.</span></label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <p class="form-note">We usually reply within a few working days.</p>
+              <button class="btn btn-gold" type="submit">Join the network →</button>
+            </div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Brand form -->
+        <div class="tab-panel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand" hidden>
+          <form class="signup-form" data-endpoint="/api/brands" novalidate>
+            <p class="form-intro">Planning a campaign or exploring influencer marketing? Share a few details and we'll come back with ideas.</p>
+            <div class="fields">
+              <div class="field"><label for="b-company">Company / brand <span class="req">*</span></label><input id="b-company" name="company_name" autocomplete="organization" required maxlength="120"><span class="err"></span></div>
+              <div class="field"><label for="b-name">Your name <span class="req">*</span></label><input id="b-name" name="contact_name" autocomplete="name" required maxlength="120"><span class="err"></span></div>
+              <div class="field"><label for="b-email">Work email <span class="req">*</span></label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="160"><span class="err"></span></div>
+              <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"><span class="err"></span></div>
+              <div class="field"><label for="b-web">Website</label><input id="b-web" name="website" type="url" maxlength="300" placeholder="https://…"><span class="err"></span></div>
+              <div class="field"><label for="b-industry">Industry</label>
+                <select id="b-industry" name="industry">
+                  <option value="">Select…</option><option>Fashion &amp; Apparel</option><option>Beauty &amp; Skincare</option><option>Food &amp; Drink</option><option>Health &amp; Fitness</option><option>Tech &amp; Apps</option><option>Gaming &amp; Entertainment</option><option>Travel &amp; Hospitality</option><option>Finance</option><option>Retail &amp; E-commerce</option><option>Other</option>
+                </select></div>
+              <div class="field"><label for="b-budget">Estimated budget</label>
+                <select id="b-budget" name="budget_range">
+                  <option value="">Select…</option><option>Under £1,000</option><option>£1,000 – £5,000</option><option>£5,000 – £15,000</option><option>£15,000 – £50,000</option><option>£50,000+</option><option>Not sure yet</option>
+                </select></div>
+              <div class="field"><label for="b-goal">Main goal <span class="req">*</span></label>
+                <select id="b-goal" name="goal" required>
+                  <option value="">Select…</option><option>Brand awareness</option><option>Product launch</option><option>Sales &amp; conversions</option><option>Content / UGC</option><option>Event promotion</option><option>Long-term ambassadors</option><option>Other</option>
+                </select><span class="err"></span></div>
+              <div class="field full"><label for="b-timeline">Timeline</label>
+                <select id="b-timeline" name="timeline">
+                  <option value="">Select…</option><option>As soon as possible</option><option>Within 1 month</option><option>1 – 3 months</option><option>3+ months</option><option>Just exploring</option>
+                </select></div>
+              <div class="field full"><label for="b-msg">Tell us about your campaign <span class="req">*</span></label><textarea id="b-msg" name="message" required maxlength="3000" placeholder="Product, target audience, platforms, the kind of creators you have in mind…"></textarea><span class="err"></span></div>
+              <div class="hp" aria-hidden="true"><label>Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field full">
+                <label class="check"><input type="checkbox" name="consent" required><span>I agree that Nova Links Media may store these details to respond to my enquiry, as described in the <a href="/privacy.html" target="_blank">Privacy Policy</a>. <span class="req">*</span></span></label>
+                <span class="err"></span>
+                <label class="check"><input type="checkbox" name="marketing_opt_in"><span>Keep me updated with Nova Links Media news.</span></label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <p class="form-note">Prefer email? <a href="mailto:partnerships@novalinksmedia.com">partnerships@novalinksmedia.com</a></p>
+              <button class="btn btn-gold" type="submit">Send enquiry →</button>
+            </div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow reveal">Questions</div>
+        <h2 class="reveal d1">Frequently asked</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Does it cost anything to join as a creator?</summary><p>No. Joining the Nova Links creator network is free. We'll contact you when a brand opportunity fits your content and audience.</p></details>
+        <details><summary>How many followers do I need?</summary><p>There's no strict minimum. Brands increasingly work with smaller creators who have engaged, loyal audiences, so we welcome creators of every size.</p></details>
+        <details><summary>Which platforms do you work with?</summary><p>Instagram, TikTok, YouTube, Snapchat, Twitch, X, LinkedIn, Pinterest and more — wherever your audience is.</p></details>
+        <details><summary>I'm a brand — what happens after I send an enquiry?</summary><p>We'll review your goals, reply to arrange a short call, and then put together creator suggestions and a proposed approach for your campaign.</p></details>
+        <details><summary>How is my data used?</summary><p>We only use your details to contact you about partnerships and to manage our work with you. You can ask us to update or delete them at any time. See our <a href="/privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Let's build something people notice.</h2>
+          <p>Brands, creators and partners — our inbox is always open.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-navy" href="#join">Get started</a>
+          <a class="mail" href="mailto:partnerships@novalinksmedia.com">partnerships@novalinksmedia.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home"><img src="/assets/logo.svg" alt="" width="40" height="40"><span class="brand-name">Nova Links<span>MEDIA</span></span></a>
+        <p style="margin-top:1rem;max-width:300px">Influence is powerful. Connection makes it matter.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#about">Our approach</a></li><li><a href="#services">Services</a></li><li><a href="#audience">Brands &amp; creators</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Join</h4><ul><li><a href="#join" data-tab="creator">Creator sign-up</a></li><li><a href="#join" data-tab="brand">Brand enquiry</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:partnerships@novalinksmedia.com">partnerships@novalinksmedia.com</a></li><li><a href="https://novalinksmedia.com">novalinksmedia.com</a></li><li>United Kingdom</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Nova Links Media LTD. All rights reserved.</span>
+      <span><a href="/privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
 </body>
 </html>
