@@ -493,3 +493,4 @@ html, body { overflow-x: clip; }
   .nav-links.open { visibility: visible; transition: transform .35s ease; }
 }
 @media (max-width: 820px) { .about-mark { display: none; } }
+.legal-line { margin: 1.2rem 0 0; font-size: .78rem; color: rgba(169,181,204,.7); line-height: 1.6; }
