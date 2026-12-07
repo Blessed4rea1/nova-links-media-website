@@ -17,37 +17,20 @@ Static site + serverless backend on **Cloudflare Pages**, with sign-ups stored i
 | `functions/api/admin/*` | Admin API (list / search / CSV export / update status & notes / delete) |
 | `lib/utils.js` | Validation, anti-spam (honeypot, timing, rate limit) and optional email alerts |
 | `schema.sql` | Database tables |
-| `wrangler.toml` | Cloudflare config |
+| `wrangler.toml.example` | Config for local development only |
 
-## One-time setup (about 10 minutes)
+## One-time setup (about 10 minutes, all in the Cloudflare dashboard)
 
-You need [Node.js](https://nodejs.org) installed. In this folder run:
+1. **Create the database** — Cloudflare dashboard → **Storage & Databases → D1 SQL Database → Create**. Name it `nova-links-db`.
+2. **Create the tables** — open the new database → **Console** tab → paste the whole contents of `schema.sql` → **Execute**.
+3. **Connect it to the website** — **Workers & Pages** → your site's project → **Settings → Bindings → Add → D1 database**. Variable name: `DB` · Database: `nova-links-db`. (Add it for Production, and for Preview if you want preview links to work too.)
+4. **Set your admin password** — same Settings page → **Variables and Secrets → Add** → type **Secret**, name `ADMIN_PASSWORD`, value: a long password (12+ characters). This is what you type at `/admin`.
+5. **Check build settings** — Settings → Build: Framework preset *None*, build command *empty*, build output directory `public`.
+6. **Redeploy** — Deployments → latest → ⋯ → **Retry deployment** (bindings only apply to new deployments).
 
-```bash
-# 1. Log in to Cloudflare
-npx wrangler login
+Then visit **https://novalinksmedia.com/admin** and sign in.
 
-# 2. Create the database — copy the database_id it prints into wrangler.toml
-npx wrangler d1 create nova-links-db
-
-# 3. Create the tables
-npx wrangler d1 execute nova-links-db --remote --file=./schema.sql
-```
-
-Then commit and push to GitHub.
-
-### Connect the database to your Pages project
-
-In the Cloudflare dashboard → **Workers & Pages** → your project → **Settings**:
-
-1. **Build settings** — Framework preset: *None*, Build command: *(empty)*, Build output directory: `public`.
-2. **Bindings → Add → D1 database** — Variable name `DB`, database `nova-links-db`. Add it for **Production** (and Preview if you use it).
-3. **Variables and Secrets → Add** — `ADMIN_PASSWORD`, type **Secret**, a long password (12+ characters). This is what you type on `/admin`.
-4. Redeploy (Deployments → ⋯ → Retry deployment), or just push a new commit.
-
-> If `wrangler.toml` contains a valid `database_id`, Cloudflare picks up the binding from the file automatically; the dashboard step is the fallback.
-
-Visit **https://novalinksmedia.com/admin** and sign in.
+> Why no `wrangler.toml`? If that file is in the repo, Cloudflare ignores the dashboard settings above. `wrangler.toml.example` is only for running the site on your own computer.
 
 ### Recommended: lock the admin page with Cloudflare Access (free)
 
@@ -57,11 +40,12 @@ Zero Trust → Access → Applications → *Self-hosted* → domain `novalinksme
 
 1. Create a free account at [resend.com](https://resend.com) and verify `novalinksmedia.com`.
 2. Add secret `RESEND_API_KEY` in Cloudflare (Variables and Secrets).
-3. `NOTIFY_EMAIL` is already set to partnerships@novalinksmedia.com in `wrangler.toml`.
+3. Add a plain variable `NOTIFY_EMAIL` = `partnerships@novalinksmedia.com`.
 
 ## Run locally
 
 ```bash
+cp wrangler.toml.example wrangler.toml   # local only — don't commit it
 npx wrangler d1 execute nova-links-db --local --file=./schema.sql
 echo "ADMIN_PASSWORD=choose-a-local-password" > .dev.vars
 npx wrangler pages dev
