@@ -1,5 +1,5 @@
 -- Nova Links Media — Cloudflare D1 schema
--- Apply with:  npx wrangler d1 execute nova-links-db --remote --file=./schema.sql
+-- Apply by pasting into the D1 database Console in the Cloudflare dashboard (or: npx wrangler d1 execute nova-links-db --remote --file=./schema.sql)
 
 CREATE TABLE IF NOT EXISTS creators (
   id               INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,9 +49,3 @@ CREATE TABLE IF NOT EXISTS brands (
 );
 CREATE INDEX IF NOT EXISTS idx_brands_updated ON brands (updated_at);
 CREATE INDEX IF NOT EXISTS idx_brands_ip ON brands (ip_hash, updated_at);
-
--- Keep updated_at fresh when the admin changes status / notes
-CREATE TRIGGER IF NOT EXISTS trg_creators_touch AFTER UPDATE OF status, notes ON creators
-BEGIN UPDATE creators SET updated_at = datetime('now') WHERE id = NEW.id; END;
-CREATE TRIGGER IF NOT EXISTS trg_brands_touch AFTER UPDATE OF status, notes ON brands
-BEGIN UPDATE brands SET updated_at = datetime('now') WHERE id = NEW.id; END;

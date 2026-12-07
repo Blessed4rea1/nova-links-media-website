@@ -93,7 +93,7 @@ export async function onRequestPatch({ request, env, params }) {
     if (!STATUSES.includes(status)) throw new HttpError(422, "Invalid status.");
     const notes = clean(body.notes, 5000);
     const res = await env.DB.prepare(
-      `UPDATE ${t.name} SET status = ?, notes = ? WHERE id = ?`
+      `UPDATE ${t.name} SET status = ?, notes = ?, updated_at = datetime('now') WHERE id = ?`
     ).bind(status, notes, id).run();
     if (!res.meta.changes) throw new HttpError(404, "Not found.");
     return json({ ok: true });
