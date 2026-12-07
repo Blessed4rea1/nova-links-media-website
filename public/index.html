@@ -10,11 +10,19 @@
   <meta property="og:title" content="Nova Links Media — Where influence meets opportunity.">
   <meta property="og:description" content="Influence. Connection. Opportunity. We bring ambitious brands and exceptional creators together.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Links Media">
+  <meta property="og:locale" content="en_GB">
+  <meta name="application-name" content="Nova Links Media">
+  <meta name="apple-mobile-web-app-title" content="Nova Links Media">
   <meta property="og:url" content="https://novalinksmedia.com/">
   <meta property="og:image" content="https://novalinksmedia.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nova Links Media — Where influence meets opportunity.">
+  <meta name="twitter:description" content="A UK creator partnerships and influencer marketing agency connecting exceptional creators with ambitious brands.">
+  <meta name="twitter:image" content="https://novalinksmedia.com/assets/og-image.jpg">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,16 +33,36 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Nova Links Media LTD",
-    "url": "https://novalinksmedia.com",
-    "email": "partnerships@novalinksmedia.com",
-    "logo": "https://novalinksmedia.com/assets/icon-512.png",
-    "legalName": "Nova Links Media LTD",
-    "identifier": "17620996",
-    "foundingDate": "2026-12-05",
-    "address": {"@type": "PostalAddress", "streetAddress": "82a James Carter Road", "addressLocality": "Mildenhall, Bury St. Edmunds", "postalCode": "IP28 7DE", "addressCountry": "GB"},
-    "areaServed": "GB"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://novalinksmedia.com/#website",
+        "name": "Nova Links Media",
+        "alternateName": ["Nova Links Media LTD", "NovaLinksMedia", "Nova Links"],
+        "url": "https://novalinksmedia.com/",
+        "publisher": {"@id": "https://novalinksmedia.com/#organization"},
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://novalinksmedia.com/#organization",
+        "name": "Nova Links Media",
+        "legalName": "Nova Links Media LTD",
+        "alternateName": "NovaLinksMedia",
+        "url": "https://novalinksmedia.com/",
+        "logo": {"@type": "ImageObject", "url": "https://novalinksmedia.com/assets/icon-512.png", "width": 512, "height": 512},
+        "image": "https://novalinksmedia.com/assets/og-image.jpg",
+        "description": "Nova Links Media is a UK-based creator partnerships and influencer marketing agency connecting exceptional creators with ambitious brands.",
+        "slogan": "Influence. Connection. Opportunity.",
+        "email": "partnerships@novalinksmedia.com",
+        "identifier": {"@type": "PropertyValue", "propertyID": "Companies House", "value": "17620996"},
+        "foundingDate": "2026-12-05",
+        "address": {"@type": "PostalAddress", "streetAddress": "82a James Carter Road", "addressLocality": "Mildenhall, Bury St. Edmunds", "postalCode": "IP28 7DE", "addressCountry": "GB"},
+        "areaServed": "GB",
+        "knowsAbout": ["Influencer marketing", "Creator partnerships", "Brand collaborations", "Influencer strategy"],
+        "contactPoint": {"@type": "ContactPoint", "contactType": "business enquiries", "email": "partnerships@novalinksmedia.com", "availableLanguage": "English"}
+      }
+    ]
   }
   </script>
 </head>
