@@ -1,9 +1,10 @@
 // POST /api/brands — brand / business enquiry
-import { json, clean, EMAIL_RE, isUrl, readBody, spamChecks, notify, handleError, HttpError } from "../../lib/utils.js";
+import { json, clean, EMAIL_RE, isUrl, readBody, spamChecks, notify, handleError, HttpError, sameOrigin } from "../../lib/utils.js";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
+    if (!sameOrigin(request)) throw new HttpError(403, "Forbidden.");
     const body = await readBody(request);
 
     const d = {
